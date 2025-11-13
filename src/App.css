@@ -1,0 +1,110 @@
+* {
+  font-family: 'Poppins', sans-serif;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #c5c6c7, #626468);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+h1 {
+  color: white;
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+.card {
+  width: 400px;
+  margin: 0 auto;
+  padding: 25px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+  border-radius: 10px;
+  text-align: center;
+  background-color: rgb(238, 239, 240);
+}
+
+.input_btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.input_btn input {
+  width: 75%;
+  padding: 10px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  outline: none;
+}
+
+.input_btn button {
+  padding: 10px 15px;
+  font-size: 15px;
+  border: none;
+  border-radius: 4px;
+  background-color: #28a745;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.input_btn button:hover {
+  background-color: #218838;
+}
+
+.dependencies {
+  margin-top: 20px;
+  text-align: left;
+}
+
+.dependencies .range {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 15px;
+}
+
+.dependencies input[type="range"] {
+  width: 65%;
+  cursor: pointer;
+}
+
+.dependencies label {
+  font-weight: 600;
+  color: #333;
+}
+
+.numCeckBox,
+.cahrCheckBox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.numCeckBox label,
+.cahrCheckBox label {
+  font-weight: 500;
+  color: #333;
+}
+
+input[type="checkbox"] {
+  transform: scale(1.2);
+  accent-color: #007bff;
+  cursor: pointer;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
