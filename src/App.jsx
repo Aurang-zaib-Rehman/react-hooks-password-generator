@@ -1,42 +1,58 @@
 import React from 'react'
-import { useState, useCallback } from 'react'
+import { useState, useCallback, useEffect, useRef} from 'react'
 import './App.css'
 
 
 function App() {
-  const [lenght, setlenght] = useState(8);
+  const [length, setlength] = useState(8);
   const [alloNum, setalloNum] = useState(false);
   const [charAllo, setcharAllo] = useState(false);
   const [password, setPassword] = useState("");
+  const passwordRef = useRef(null)
 
   const passGen = useCallback(()=>{
     let pass="";
     let str= "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqstuvwxyz"
 
     if(alloNum) str += "0123456789"
-    if(charAllo) str += "! @ # $ % ^ & * ( ) - _ = + [ ] { } ; : '  , < > . / ? \ | ~ `"
+    if(charAllo) str += "!@#$%^&*()-_=+[]{};:,<>./?\|~"
 
-    for(i=1; i<=Array.length; i++)
+    for(let i=1; i<=length; i++)
     {
-      let char = Math.floor(Math.rendom() * str.length + 1);
-      pass = str.charAt(char);
+      let char = Math.floor(Math.random() * str.length) + 1; 
+      pass += str.charAt(char - 1);
+
+          
+      setPassword(pass);
+
     }
 
-    setPassword = pass;
-  }, [lenght, alloNum, charAllo, setPassword])
+    
 
-  return (
+  }, [length, alloNum, charAllo, setPassword])
+
+
+  const copyPasswToClipBoard = useCallback(()=> {
+    passwordRef.current?.select();
+  },[password])
+
+
+  useEffect(()=>{
+    passGen();
+  },[length, alloNum, charAllo, setPassword, passGen])
+
+   return (
     <>
       <h1>Password Generator</h1>
       <div className="card">
         <div className="input_btn">
-          <input type="text" placeholder='Enter Password' value={password} readOnly/>
-          <button>Copy</button>
+          <input type="text" placeholder='Enter Password' value={password} readOnly ref={passwordRef}/>
+          <button onClick={copyPasswToClipBoard}>Copy</button>
         </div>
         <div className="dependencies">
           <div className="range">
-            <input type="range" min={8} max={100} value={lenght} onChange={(e)=> {setlenght(e.target.value)}}/> 
-            <label>Length: {lenght}</label>
+            <input type="range" min={8} max={100} value={length} onChange={(e)=> {setlength(e.target.value)}}/> 
+            <label>Length: {length}</label>
           </div>
           <div className="numCeckBox">
             <input type="checkbox" defaultChecked={alloNum} id='numberInput' onChange={() =>{setalloNum((prev) => !prev);}} />
